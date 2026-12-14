@@ -1,4 +1,4 @@
-`/partner` (`app/[locale]/partner`, `components/PartnerCabinet`) is where a blogger becomes a
+`/partner` (`src/app/[locale]/partner`, `src/components/PartnerCabinet`) is where a blogger becomes a
 partner and runs it. The partner is the site account (the backend's
 [Partners](https://github.com/dualityvpn/backend/wiki/Partners) page, "The partner cabinet");
 signing in with Telegram is one way into that account. It is its own route, so it works whether
@@ -9,7 +9,7 @@ locale opens `/en/partner`.
   sign-in page goes to the profile afterwards, so the page says to come back.
 - Signed in, no partner yet: "Get my partner code". One click issues the code
   (`POST /v1/partner/signup`), and the cabinet shows it. When the catalogue names a Partner Terms
-  version (`partners.termsVersion`, read in `lib/pricing/catalog.ts`), a required checkbox "I
+  version (`partners.termsVersion`, read in `src/lib/pricing/catalog.ts`), a required checkbox "I
   accept the Partner Terms v<version>" (linking `/partners/terms`, in a new tab, see
   [Creative kit and partner terms](Creative-Kit#partner-terms)) comes first, and the signup sends
   the version; user-api records the acceptance. Without it there is no checkbox, only the note.
@@ -29,8 +29,8 @@ locale opens `/en/partner`.
 The cabinet also holds the [tracked links](Tracked-Links) and the [creative kit](Creative-Kit).
 
 The calls go through server actions
-([`app/actions/partner.ts`](https://github.com/dualityvpn/site/blob/main/app/actions/partner.ts))
-with the access token, as the profile's route handlers do (`lib/utils/backend-proxy.ts`). The
+([`src/app/actions/partner.ts`](https://github.com/dualityvpn/site/blob/main/src/app/actions/partner.ts))
+with the access token, as the profile's route handlers do (`src/lib/utils/backend-proxy.ts`). The
 Telegram bot's `/partner` commands call the same use cases in user-api. `e2e/mock-api.mjs` stands
 in for the endpoints (`POST /__mock/partner` sets the account's state) and
 `e2e/partner-cabinet.spec.ts` covers the cabinet (see [Tests](Tests)).

@@ -22,7 +22,7 @@ How these fit together is on [Architecture](Architecture).
 | clsx | Class name composition | [lukeed/clsx](https://github.com/lukeed/clsx) | MIT |
 | next-sitemap | Writes `robots.txt` after the build | [iamvishnusankar/next-sitemap](https://github.com/iamvishnusankar/next-sitemap) | MIT |
 | duality-config | Reads the product catalogue (prices, plan limits) | [dualityvpn/config](https://github.com/dualityvpn/config/wiki) | GPL-3.0 |
-| Outfit, Noto Sans Arabic | Typefaces, self-hosted in `app/fonts/` | [Outfitio/Outfit-Fonts](https://github.com/Outfitio/Outfit-Fonts), [notofonts/arabic](https://github.com/notofonts/arabic) | see upstream |
+| Outfit, Noto Sans Arabic | Typefaces, self-hosted in `src/app/fonts/` | [Outfitio/Outfit-Fonts](https://github.com/Outfitio/Outfit-Fonts), [notofonts/arabic](https://github.com/notofonts/arabic) | see upstream |
 | Playwright | Smoke tests | [microsoft/playwright](https://github.com/microsoft/playwright) | Apache-2.0 |
 | ESLint, typescript-eslint, Prettier | Lint and formatting | [eslint/eslint](https://github.com/eslint/eslint), [typescript-eslint/typescript-eslint](https://github.com/typescript-eslint/typescript-eslint), [prettier/prettier](https://github.com/prettier/prettier) | MIT |
 

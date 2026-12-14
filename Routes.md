@@ -11,8 +11,8 @@ Every path the site serves. What each feature does in the code is on [Features](
 | `/partner` | The partner cabinet: the code issued in one click, the share link, customers, earnings, wallet and payouts; not indexed (see [Partner cabinet](Partner-Cabinet)) |
 | `/r/<CODE>` | A partner's share link: the code, the bonus it gives and the install buttons; not indexed (see [Share link](Share-Link)) |
 | `/routing` | The per-country routing feature of the apps |
-| `/servers`, `/servers/[country]` | Server locations, one page per country in `data/server-locations.ts` |
-| `/vpn-for/[slug]`, `/not-working/[slug]`, `/vpn-for-country/[slug]` and their hubs | Landing pages: the app per platform, what to check when an app does not work, using the app in a country. One route per kind, the pages in `data/landing-pages.ts`, their text in `content/landing/` in English, Russian, Turkish and Persian (other locales show the English text), not in this repository: see [Landing pages](Landing-Pages) |
+| `/servers`, `/servers/[country]` | Server locations, one page per country in `src/data/server-locations.ts` |
+| `/vpn-for/[slug]`, `/not-working/[slug]`, `/vpn-for-country/[slug]` and their hubs | Landing pages: the app per platform, what to check when an app does not work, using the app in a country. One route per kind, the pages in `src/data/landing-pages.ts`, their text in `content/landing/` in English, Russian, Turkish and Persian (other locales show the English text), not in this repository: see [Landing pages](Landing-Pages) |
 | `/blog`, `/blog/[slug]` | Blog |
 | `/tools/ip-leak-test` | IP leak test |
 | `/contact-us`, `/abuse` | Contact form and abuse report form |
@@ -32,4 +32,4 @@ All of the above sit under a locale prefix. Also served, without one: `/sitemap.
 operator, see [Texts not in the repository](Texts-Not-in-the-Repository));
 `/white-paper`, `/press` and `/tools/ip-leak-test` in English only. Under the other locales they
 show the English text and are left out of the sitemap and of hreflang
-(`i18n/page-text-locales.ts`).
+(`src/i18n/page-text-locales.ts`).

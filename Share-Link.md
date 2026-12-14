@@ -1,7 +1,7 @@
-`/r/<CODE>` (`app/[locale]/r/[code]`, `components/InvitePage`, `lib/partners/share.ts`) is the
+`/r/<CODE>` (`src/app/[locale]/r/[code]`, `src/components/InvitePage`, `src/lib/partners/share.ts`) is the
 link a partner shares, `https://dualityvpn.io/r/<CODE>`, shown in the
 [partner cabinet](Partner-Cabinet) (and by the bot's `/partner`). Without a locale it goes to the
-visitor's language like the other app pages; the text is `Invite` in `i18n/messages.json`, every
+visitor's language like the other app pages; the text is `Invite` in `src/i18n/messages.json`, every
 locale, and "Enter a code" is the apps' own `Code.Title`.
 
 - The page is co-branded: "<Name> recommends Duality VPN", where the name is the display name the
@@ -11,7 +11,7 @@ locale, and "Enter a code" is the apps' own `Code.Title`.
   "get <N> GB of traffic", N being the GB of the one-time product whose `internalPackageId` is
   `partners.codeBonusPackage` (duality-config 8.0.0), and one with neither names no amount. The
   cabinet's join text and pitch, and the facts of `/partners`, follow the same choice
-  (`partnerFollowerOffer` in `lib/pricing/catalog.ts`; see [Product catalogue](Product-Catalogue)).
+  (`partnerFollowerOffer` in `src/lib/pricing/catalog.ts`; see [Product catalogue](Product-Catalogue)).
 - The code is on a black ticket with "Code applied", a copy button and "enter it under Enter a
   code".
 - The buttons: the App Store; Google Play with the code in the install referrer
@@ -21,7 +21,7 @@ locale, and "Enter a code" is the apps' own `Code.Title`.
   code (`Invite`), then the home FAQ's platforms and logging answers (`Home.FAQ.items`). Nothing on
   the page is written for it beyond the code's instructions, so it makes no claim the site does not
   make already. The site shows no store ratings, so neither does this page.
-- The one lookup is the display name (`lib/partners/public.ts`, `GET /v1/partner/public/<CODE>`,
+- The one lookup is the display name (`src/lib/partners/public.ts`, `GET /v1/partner/public/<CODE>`,
   kept 5 minutes). user-api answers `display_name: null` alike for an unknown code, a code that is
   no partner's and a partner without a name, so the page renders those three the same way and
   reveals nothing about which codes exist. If user-api does not answer within 2 seconds the page

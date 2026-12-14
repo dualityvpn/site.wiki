@@ -1,6 +1,6 @@
 The products, their USD prices, the Stripe and store ids and the plan limits (`products.json`,
 `plans.json`, `paywalls.json`) are the operator's, not code. They are kept in the private assets
-repository and `scripts/fetch.sh` puts them in `catalog/`, which is git-ignored (see
+repository and `deps/fetch.sh` puts them in `catalog/`, which is git-ignored (see
 [Build](Build#what-a-build-downloads)). Nothing in the site reads these files: the
 [`duality-config`](https://github.com/dualityvpn/config/wiki/Catalogue) package does, from the
 directory named by `DUALITY_CONFIG_CATALOG` (see [Configuration](Configuration)), or its example
@@ -14,9 +14,9 @@ catalogue when the variable is unset or empty.
   (`node_modules/duality-config/examples/minimal`): invented ids and stand-in prices.
 
 The catalogue in use is checked once: `requireCatalog()`
-([`lib/pricing/catalog.ts`](https://github.com/dualityvpn/site/blob/main/lib/pricing/catalog.ts))
+([`src/lib/pricing/catalog.ts`](https://github.com/dualityvpn/site/blob/main/src/lib/pricing/catalog.ts))
 reads it when the build first needs a price and when the server starts
-([`instrumentation.ts`](https://github.com/dualityvpn/site/blob/main/instrumentation.ts)), and
+([`src/instrumentation.ts`](https://github.com/dualityvpn/site/blob/main/src/instrumentation.ts)), and
 prints `Product catalogue: <directory>`, with "the example of duality-config: stand-in prices"
 when it is the package's example. A directory that does not exist or lacks `products.json` or
 `plans.json` stops the build, and the server exits, with the package's `CatalogNotFound` naming

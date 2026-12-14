@@ -1,10 +1,10 @@
 The [cabinet](Partner-Cabinet)'s last panel ("Ready to post",
-`components/PartnerCabinet/KitPanel.tsx`) is what a partner pastes into a video or a post: two
+`src/components/PartnerCabinet/KitPanel.tsx`) is what a partner pastes into a video or a post: two
 video scripts (about 30 and 60 seconds), a video description, a pinned comment and a Telegram post,
 each with a copy button, and the site's pictures to download. The texts are the operator's, in the
 private assets (`content/partners/kit.<locale>.json`, key `site_partners`, English only like the
 cabinet), read on the server by
-[`lib/partners/kit.ts`](https://github.com/dualityvpn/site/blob/main/lib/partners/kit.ts); without
+[`src/lib/partners/kit.ts`](https://github.com/dualityvpn/site/blob/main/src/lib/partners/kit.ts); without
 the file the cabinet has no kit. They write `{code}` and `{link}`, filled in the cabinet with the
 partner's code and the link chosen above the texts (the code's page or one of his
 [tracked links](Tracked-Links)), and the catalogue's figures as tokens
@@ -12,7 +12,7 @@ partner's code and the link chosen above the texts (the code's page or one of hi
 
 The program's rules are checked when the file is read, so a text against them stops the build:
 every text is labelled as an ad (`#ad` or "sponsored"), names the code, and none promises getting
-past blocks, censorship or country restrictions (`FORBIDDEN` in `lib/partners/kit.ts`). The rules
+past blocks, censorship or country restrictions (`FORBIDDEN` in `src/lib/partners/kit.ts`). The rules
 that matter for a post are repeated above the texts. The pictures are files the site already
 serves (`/assets/images/…`); the site has no official store badges, so the kit has none. In CI
 `e2e/partner-kit.mjs` puts a test kit in place (see [Tests](Tests)).

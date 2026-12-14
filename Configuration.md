@@ -1,7 +1,7 @@
 [`.env.example`](https://github.com/dualityvpn/site/blob/main/.env.example) lists every variable
 the code reads, with an example value and one line on each.
-[`lib/config/env.ts`](https://github.com/dualityvpn/site/blob/main/lib/config/env.ts) and
-[`lib/config/env.server.ts`](https://github.com/dualityvpn/site/blob/main/lib/config/env.server.ts)
+[`src/lib/config/env.ts`](https://github.com/dualityvpn/site/blob/main/src/lib/config/env.ts) and
+[`src/lib/config/env.server.ts`](https://github.com/dualityvpn/site/blob/main/src/lib/config/env.server.ts)
 validate the values once with zod; a malformed value stops the build or the server with the name
 of the variable.
 
@@ -23,7 +23,7 @@ Read by the server when it handles a request, never sent to the browser.
 | `SUPPORT_CONTACT_WEBHOOK` | Full URL of the support desk intake: receives the contact form and the abuse report form | secret, required to deploy |
 | `ANDROID_CERT_SHA256` | SHA-256 fingerprints of the Android signing certificates, comma-separated, for `assetlinks.json` | variable |
 | `APPLE_APP_ID` | Apple appID (team id, a dot, bundle id), for `apple-app-site-association` | variable |
-| `INDEXNOW_KEY` | The IndexNow key, served at `/indexnow.txt`; after each deploy `scripts/indexnow.mjs` submits the pages whose lastmod is in the last two days. Unset, both are skipped | variable |
+| `INDEXNOW_KEY` | The IndexNow key, served at `/indexnow.txt`; after each deploy `.github/scripts/indexnow.mjs` submits the pages whose lastmod is in the last two days. Unset, both are skipped | variable |
 
 ## Build time
 
@@ -50,11 +50,11 @@ changing one means building again.
 
 | Variable | What it is |
 |---|---|
-| `NEXT_PUBLIC_TELEGRAM_DEV_MOCK` | Set to `1` with `next dev` to run the Mini App pages outside Telegram on mock data. Read in `lib/telegram/dev-mock-loader.ts`; production builds drop the mock. |
-| `DUALITY_ASSETS_DIR`, `ASSETS_REPO_URL` | Where `scripts/fetch.sh` finds the real images, texts and product catalogue (see [Build](Build#what-a-build-downloads)). |
+| `NEXT_PUBLIC_TELEGRAM_DEV_MOCK` | Set to `1` with `next dev` to run the Mini App pages outside Telegram on mock data. Read in `src/lib/telegram/dev-mock-loader.ts`; production builds drop the mock. |
+| `DUALITY_ASSETS_DIR`, `ASSETS_REPO_URL` | Where `deps/fetch.sh` finds the real images, texts and product catalogue (see [Build](Build#what-a-build-downloads)). |
 | `DUALITY_CONFIG_CATALOG` | Directory of the product catalogue, read by `duality-config` only, at build time and run time: `catalog` with the private assets, unset or empty for the package's example. See [Product catalogue](Product-Catalogue). |
 
-Also read outside `lib/config/`: `NODE_ENV`, the site origin in `next-sitemap.config.js`, and
+Also read outside `src/lib/config/`: `NODE_ENV`, the site origin in `next-sitemap.config.js`, and
 `DUALITY_CONFIG_CATALOG` (by `duality-config`).
 
 ## What is and is not in the source
@@ -63,5 +63,5 @@ The operating company's name, registered address and registration numbers are on
 operator's texts (see [Texts not in the repository](Texts-Not-in-the-Repository)). What is
 written in the source: the default of `NEXT_PUBLIC_SITE_URL`, the jurisdiction named on `/press`
 and in the FAQ, and the download links of the third-party VPN clients the Mini App hands off to
-(`lib/telegram/vpn-clients.ts`). Prices are not in the source either: see
+(`src/lib/telegram/vpn-clients.ts`). Prices are not in the source either: see
 [Prices and plan copy](Prices-and-Plan-Copy).

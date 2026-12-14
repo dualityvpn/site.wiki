@@ -1,11 +1,11 @@
 The posts (`content/blog/<locale>/<slug>.md`) and their images (`public/assets/images/blog/`)
 are the operator's content, not code, and are kept in the private assets repository. Both
-directories are git-ignored and `scripts/fetch.sh` fills them (see
+directories are git-ignored and `deps/fetch.sh` fills them (see
 [Build](Build#what-a-build-downloads)). There are no stand-ins: without the assets repository
 `/blog` renders an empty list and the sitemap has no post entries.
 
 A post is a Markdown file with front matter read by
-[`lib/blog/getPostBySlug.ts`](https://github.com/dualityvpn/site/blob/main/lib/blog/getPostBySlug.ts):
+[`src/lib/blog/getPostBySlug.ts`](https://github.com/dualityvpn/site/blob/main/src/lib/blog/getPostBySlug.ts):
 
 ```
 ---

@@ -1,6 +1,6 @@
 The policies (privacy policy, terms of service, bandwidth policy), the white paper and
 `/llms.txt` name the operating company, its registered address and its jurisdiction, so they are
-kept in the private assets repository and are git-ignored here. `scripts/fetch.sh` puts them under
+kept in the private assets repository and are git-ignored here. `deps/fetch.sh` puts them under
 `content/` (see [Build](Build#what-a-build-downloads)):
 
 | File | Pages |
@@ -13,11 +13,11 @@ kept in the private assets repository and are git-ignored here. `scripts/fetch.s
 | `content/llms.txt` | `/llms.txt` |
 
 Without the assets repository the script copies the short stand-ins from
-`placeholders/content/`, so a clone renders every page, with example text.
+`deps/placeholders/content/`, so a clone renders every page, with example text.
 
 A document is JSON validated by `siteDocumentSchema`
-([`lib/types/blocks.ts`](https://github.com/dualityvpn/site/blob/main/lib/types/blocks.ts)) when
-it is read (`lib/documents/getDocument.ts`):
+([`src/lib/types/blocks.ts`](https://github.com/dualityvpn/site/blob/main/src/lib/types/blocks.ts)) when
+it is read (`src/lib/documents/getDocument.ts`):
 
 ```
 {
